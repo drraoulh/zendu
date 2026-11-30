@@ -17,9 +17,9 @@ export type AppVersionAnswer = {
   storeUrl: string;
 };
 
+/** Adresse précisée par l'équipe (écran « Mises à jour »), sinon la page de l'appli (identifiants réels de l'appli). */
 export function storeUrlFor(platform: AppPlatform, custom?: string | null): string {
-  const fromEnv = platform === "ios" ? process.env.NEXT_PUBLIC_APP_STORE_URL : process.env.NEXT_PUBLIC_PLAY_STORE_URL;
-  return custom?.trim() || fromEnv?.trim() || DEFAULT_STORE_URL[platform];
+  return custom?.trim() || DEFAULT_STORE_URL[platform];
 }
 
 /** Réponse pour une appli installée au numéro de build donné. En cas d'erreur de base : « aucune mise à jour ». */
