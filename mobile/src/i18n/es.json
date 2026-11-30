@@ -1107,5 +1107,11 @@
  "Remboursé en entier si le versement ne peut pas aboutir": "Reembolso total si el pago no puede completarse",
  "Reçu envoyé par courriel après le paiement": "Recibo enviado por correo tras el pago",
  "{0} recevra": "{0} recibirá",
- "via {0}": "vía {0}"
+ "via {0}": "vía {0}",
+ "Mise à jour obligatoire": "Actualización obligatoria",
+ "Mise à jour disponible": "Actualización disponible",
+ "Cette version n'est plus prise en charge. Mettez à jour WorldSoft Transfer pour continuer à envoyer de l'argent.": "Esta versión ya no es compatible. Actualiza WorldSoft Transfer para seguir enviando dinero.",
+ "Une nouvelle version de WorldSoft Transfer est disponible, avec des améliorations et des corrections de sécurité.": "Hay una nueva versión de WorldSoft Transfer, con mejoras y correcciones de seguridad.",
+ "Version {0}": "Versión {0}",
+ "Mettre à jour": "Actualizar"
 }

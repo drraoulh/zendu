@@ -10,7 +10,7 @@ import { customersMessages } from "@/i18n/admin-customers";
 import type { ActionCounts } from "../_server/insights";
 import { useAdminT } from "./kit";
 
-type NavKey = "navOverview" | "navRequests" | "navShipments" | "navTransfers" | "navCustomers" | "navReconciliation" | "navSecurity";
+type NavKey = "navOverview" | "navRequests" | "navShipments" | "navTransfers" | "navCustomers" | "navReconciliation" | "navSecurity" | "navUpdates";
 
 const NAV: { href: string; key: NavKey; icon: IconName; pending?: (c: ActionCounts) => number }[] = [
   { href: "/admin", key: "navOverview", icon: "chart" },
@@ -20,6 +20,7 @@ const NAV: { href: string; key: NavKey; icon: IconName; pending?: (c: ActionCoun
   { href: "/admin/demandes", key: "navRequests", icon: "mail", pending: (c) => c.newRequests ?? 0 },
   { href: "/admin/colis", key: "navShipments", icon: "box" },
   { href: "/admin/rapprochement", key: "navReconciliation", icon: "chart" },
+  { href: "/admin/mises-a-jour", key: "navUpdates", icon: "phone" },
   { href: "/admin/securite", key: "navSecurity", icon: "shield" },
 ];
 

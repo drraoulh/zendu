@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { UpdatePrompt } from "@/components/update-prompt";
 import { configurePush } from "@/lib/push";
 import { enableAppSwitcherPrivacy, warnIfCompromisedDevice } from "@/lib/secure-screen";
 import { SessionProvider, useSession } from "@/lib/session";
@@ -29,6 +30,7 @@ export default function RootLayout() {
           <StoreProvider>
             <StatusBar style="dark" />
             <Navigator fontsReady={fontsLoaded || Boolean(fontError)} />
+            <UpdatePrompt />
           </StoreProvider>
         </SessionProvider>
       </KeyboardProvider>

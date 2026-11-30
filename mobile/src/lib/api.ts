@@ -181,6 +181,14 @@ export type SignupInput = Omit<Customer, "id" | "kyc" | "kycDocument" | "kycNote
   emailProof?: string;
 };
 
+export type AppVersionInfo = {
+  /** none : à jour · optional : popup avec « Plus tard » · required : popup bloquant. */
+  update: "none" | "optional" | "required";
+  latestVersion: string;
+  message: string | null;
+  storeUrl: string;
+};
+
 export type DeviceSession = { id: string; device: string | null; createdAt: string; lastUsedAt: string; current: boolean };
 
 export class ApiError extends Error {
@@ -351,6 +359,9 @@ export const api = {
   revokeSession: (id: string) => request<{ ok: true }>(`/api/me/sessions/${encodeURIComponent(id)}`, { method: "DELETE" }),
   revokeOtherSessions: () => request<{ ok: true; revoked: number }>("/api/me/sessions", { method: "DELETE" }),
   corridors: () => request<CorridorMeta[]>("/api/quotes?meta=corridors"),
+  /** Mise à jour disponible ? (aucune donnée personnelle : sans jeton). */
+  appVersion: (platform: "ios" | "android", build: number) =>
+    request<AppVersionInfo>(`/api/app-version?platform=${platform}&build=${build}`, { token: null }),
   /** `network` : mode de réception, transmis pour un éventuel prix par mode (sans effet aujourd'hui). */
   quote: (corridorId: string, amount: number, mode: "send" | "receive" = "send", network?: string) =>
     request<Quote>("/api/quotes", {

@@ -251,6 +251,7 @@ export const adminPanelMessages = defineMessages({
     navTransfers: "Transferts",
     navReconciliation: "Rapprochement",
     navSecurity: "Sécurité",
+    navUpdates: "Mises à jour",
     logout: "Se déconnecter",
     viewSite: "Voir le site",
     devOpenBanner:
@@ -463,6 +464,7 @@ export const adminPanelMessages = defineMessages({
     navTransfers: "Transfers",
     navReconciliation: "Reconciliation",
     navSecurity: "Security",
+    navUpdates: "App updates",
     logout: "Sign out",
     viewSite: "View site",
     devOpenBanner:

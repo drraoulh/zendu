@@ -1107,5 +1107,11 @@
  "Remboursé en entier si le versement ne peut pas aboutir": "Fully refunded if the payout can't go through",
  "Reçu envoyé par courriel après le paiement": "Receipt emailed after payment",
  "{0} recevra": "{0} will receive",
- "via {0}": "via {0}"
+ "via {0}": "via {0}",
+ "Mise à jour obligatoire": "Update required",
+ "Mise à jour disponible": "Update available",
+ "Cette version n'est plus prise en charge. Mettez à jour WorldSoft Transfer pour continuer à envoyer de l'argent.": "This version is no longer supported. Update WorldSoft Transfer to keep sending money.",
+ "Une nouvelle version de WorldSoft Transfer est disponible, avec des améliorations et des corrections de sécurité.": "A new version of WorldSoft Transfer is available, with improvements and security fixes.",
+ "Version {0}": "Version {0}",
+ "Mettre à jour": "Update"
 }

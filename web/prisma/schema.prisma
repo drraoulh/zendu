@@ -381,3 +381,18 @@ model EmailVerification {
   @@index([email])
   @@index([expiresAt])
 }
+
+/// Dernière version de l'appli publiée sur chaque store (ios, android) : sert au popup « Mettre à jour » de l'appli.
+model AppRelease {
+  platform      String   @id
+  /// Numéro de build le plus récent disponible sur le store (CFBundleVersion iOS / versionCode Android).
+  latestBuild   Int      @default(0)
+  /// Libellé affiché au client (ex. « 1.1.0 »).
+  latestVersion String   @default("")
+  /// En dessous de ce numéro de build, la mise à jour est obligatoire (popup sans « Plus tard »).
+  minBuild      Int      @default(0)
+  message       String?
+  storeUrl      String?
+  updatedAt     DateTime @default(now()) @updatedAt
+  updatedBy     String?
+}
