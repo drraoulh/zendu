@@ -1113,5 +1113,11 @@
  "Cette version n'est plus prise en charge. Mettez à jour WorldSoft Transfer pour continuer à envoyer de l'argent.": "This version is no longer supported. Update WorldSoft Transfer to keep sending money.",
  "Une nouvelle version de WorldSoft Transfer est disponible, avec des améliorations et des corrections de sécurité.": "A new version of WorldSoft Transfer is available, with improvements and security fixes.",
  "Version {0}": "Version {0}",
- "Mettre à jour": "Update"
+ "Mettre à jour": "Update",
+ "ou": "or",
+ "Continuer avec Apple": "Continue with Apple",
+ "Continuer avec Google": "Continue with Google",
+ "Connexion impossible. Réessayez ou utilisez votre courriel.": "Sign-in failed. Try again or use your email.",
+ "Presque terminé": "Almost done",
+ "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "Your email {0} is confirmed. We just need your country and phone number."
 }

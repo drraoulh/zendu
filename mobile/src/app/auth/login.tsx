@@ -2,6 +2,7 @@ import { Link, router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { WstWordmark } from "@/components/brand";
+import { SocialButtons } from "@/components/social-buttons";
 import { Button, Field, H1, Notice, P, Screen, Small } from "@/components/ui";
 import { API_URL } from "@/lib/api";
 import { useSession } from "@/lib/session";
@@ -78,6 +79,7 @@ export default function Login() {
         </View>
       ) : null}
       <Button title={tr("Se connecter")} onPress={submit} loading={busy} />
+      <SocialButtons />
       {__DEV__ ? <Small style={{ textAlign: "center", marginTop: 12 }}>{tr("Serveur : {0}", tr(API_URL))}</Small> : null}
     </Screen>
   );

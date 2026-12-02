@@ -212,6 +212,7 @@ model Customer {
   sessions           CustomerSession[]
   pushTokens         PushToken[]
   otpChallenges      OtpChallenge[]
+  identities         CustomerIdentity[]
   transfers          Transfer[]
   createdAt          DateTime          @default(now())
   updatedAt          DateTime          @updatedAt
@@ -395,4 +396,20 @@ model AppRelease {
   storeUrl      String?
   updatedAt     DateTime @default(now()) @updatedAt
   updatedBy     String?
+}
+
+/// Identité externe (Google, Apple) rattachée à un client : permet « Continuer avec Google / Apple ».
+model CustomerIdentity {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  /// "google" | "apple"
+  provider   String
+  /// Identifiant stable du compte chez le fournisseur (claim « sub »).
+  subject    String
+  email      String?
+  createdAt  DateTime @default(now())
+
+  @@unique([provider, subject])
+  @@index([customerId])
 }

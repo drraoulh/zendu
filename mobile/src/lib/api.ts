@@ -189,6 +189,18 @@ export type AppVersionInfo = {
   storeUrl: string;
 };
 
+export type SocialProvider = "google" | "apple";
+
+/** Réponse de « Continuer avec Google / Apple » : session active, ou profil à compléter (nouveau client). */
+export type SocialResponse = {
+  ok: true;
+  token?: string;
+  customer?: Customer;
+  needsProfile?: boolean;
+  signupToken?: string;
+  profile?: { email: string; firstName: string; lastName: string };
+};
+
 export type DeviceSession = { id: string; device: string | null; createdAt: string; lastUsedAt: string; current: boolean };
 
 export class ApiError extends Error {
@@ -329,6 +341,11 @@ export const api = {
     }),
   emailVerify: (challengeId: string, code: string) =>
     request<{ ok: true }>("/api/auth/signup/email-verify", { method: "POST", body: JSON.stringify({ challengeId, code }), token: null }),
+  /** Connexion avec Google / Apple : on envoie le jeton d'identité, le serveur le vérifie. */
+  social: (input: { provider: SocialProvider; idToken: string; nonce?: string; device?: string; givenName?: string; familyName?: string }) =>
+    request<SocialResponse>("/api/auth/social", { method: "POST", body: JSON.stringify(input), token: null }),
+  socialComplete: (input: { signupToken: string; firstName: string; lastName: string; phone: string; country: string; marketing?: boolean; acceptedTerms: true; device?: string }) =>
+    request<{ token: string; customer: Customer }>("/api/auth/social/complete", { method: "POST", body: JSON.stringify(input), token: null }),
   signup: (input: SignupInput) => request<{ token: string; customer: Customer }>("/api/auth/signup", { method: "POST", body: JSON.stringify(input) }),
   // Code de connexion par courriel d'abord (Brevo) ; le SMS reste au choix sur l'écran de vérification.
   login: (email: string, password: string, device?: string) =>

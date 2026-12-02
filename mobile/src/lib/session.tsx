@@ -2,7 +2,7 @@ import * as Crypto from "expo-crypto";
 import * as Device from "expo-device";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AppState, Platform } from "react-native";
-import { api, ApiError, setAuthToken, setUnauthorizedHandler, type Customer, type LoginChallenge, type SignupInput } from "./api";
+import { api, ApiError, setAuthToken, setUnauthorizedHandler, type Customer, type LoginChallenge, type SignupInput, type SocialProvider } from "./api";
 import { getLang, setLang, tr } from "./i18n";
 import { registerPush, unregisterPush } from "./push";
 import { storage } from "./storage";
@@ -61,6 +61,11 @@ type SessionValue = {
   /** Connexion en cours (après le mot de passe, avant le code de vérification). */
   pending: (LoginChallenge & { email: string }) | null;
   signUp: (p: Omit<SignupInput, "device" | "password">, password: string) => Promise<Result>;
+  /** Connexion avec Google / Apple (jeton d'identité vérifié par le serveur). needsProfile : nouveau client, téléphone et pays à saisir. */
+  signInSocial: (input: { provider: SocialProvider; idToken: string; nonce?: string; givenName?: string; familyName?: string }) => Promise<
+    Result & { needsProfile?: boolean; signupToken?: string; profile?: { email: string; firstName: string; lastName: string } }
+  >;
+  completeSocialSignup: (input: { signupToken: string; firstName: string; lastName: string; phone: string; country: string; marketing?: boolean }) => Promise<Result>;
   /** Étape 1 : mot de passe. Le serveur envoie alors un code (vérification en deux étapes obligatoire). */
   startSignIn: (email: string, password: string) => Promise<Result & { needsCode?: boolean; mustChangePassword?: boolean }>;
   /** Étape 2 : code vérifié par le serveur → session active. restart = défi expiré, revenir à la connexion. */
@@ -297,6 +302,26 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       signUp: async (p, password) => {
         try {
           const r = await api.signup({ ...p, password, device: deviceName() });
+          await commit(r.token, r.customer);
+          return { ok: true };
+        } catch (e) {
+          return { ok: false, error: message(e), code: e instanceof ApiError ? e.code : undefined };
+        }
+      },
+      signInSocial: async (input) => {
+        try {
+          const r = await api.social({ ...input, device: deviceName() });
+          if (r.needsProfile && r.signupToken && r.profile) return { ok: true, needsProfile: true, signupToken: r.signupToken, profile: r.profile };
+          if (!r.token || !r.customer) return { ok: false, error: tr("Connexion impossible.") };
+          await commit(r.token, r.customer);
+          return { ok: true };
+        } catch (e) {
+          return { ok: false, error: message(e), code: e instanceof ApiError ? e.code : undefined };
+        }
+      },
+      completeSocialSignup: async (input) => {
+        try {
+          const r = await api.socialComplete({ ...input, acceptedTerms: true, device: deviceName() });
           await commit(r.token, r.customer);
           return { ok: true };
         } catch (e) {

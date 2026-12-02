@@ -1113,5 +1113,11 @@
  "Cette version n'est plus prise en charge. Mettez à jour WorldSoft Transfer pour continuer à envoyer de l'argent.": "此版本已不再支持。请更新 WorldSoft Transfer 以继续汇款。",
  "Une nouvelle version de WorldSoft Transfer est disponible, avec des améliorations et des corrections de sécurité.": "WorldSoft Transfer 有新版本，包含改进和安全修复。",
  "Version {0}": "版本 {0}",
- "Mettre à jour": "更新"
+ "Mettre à jour": "更新",
+ "ou": "或",
+ "Continuer avec Apple": "通过 Apple 继续",
+ "Continuer avec Google": "通过 Google 继续",
+ "Connexion impossible. Réessayez ou utilisez votre courriel.": "登录失败。请重试或使用邮箱登录。",
+ "Presque terminé": "即将完成",
+ "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "您的邮箱 {0} 已确认。还需要您的国家和电话号码。"
 }

@@ -17,7 +17,8 @@
         "NSMicrophoneUsageDescription": "Le micro peut être utilisé pendant la vérification d'identité (contrôle de vivacité).",
         "NSPhotoLibraryUsageDescription": "Vous pouvez choisir une photo de votre pièce d'identité dans vos photos.",
         "NSLocationWhenInUseUsageDescription": "Votre position aide à prévenir la fraude pendant la vérification d'identité."
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.pwfintech.worldsoft",
@@ -98,7 +99,8 @@
           "androidNfcEnabled": false
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true,

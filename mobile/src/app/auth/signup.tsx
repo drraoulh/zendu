@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BackHandler, Text, View } from "react-native";
 import { Flag } from "@/components/flag";
 import { Checkbox, PasswordChecklist, SelectField } from "@/components/form";
+import { SocialButtons } from "@/components/social-buttons";
 import { Button, Field, H1, Header, Notice, P, Screen, Small, Steps } from "@/components/ui";
 import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/lib/corridors";
 import { company } from "@/lib/company";
@@ -285,6 +286,7 @@ export default function SignUp() {
               </View>
             }
           />
+          <SocialButtons />
         </>
       ) : null}
 

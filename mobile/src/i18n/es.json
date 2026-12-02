@@ -1113,5 +1113,11 @@
  "Cette version n'est plus prise en charge. Mettez à jour WorldSoft Transfer pour continuer à envoyer de l'argent.": "Esta versión ya no es compatible. Actualiza WorldSoft Transfer para seguir enviando dinero.",
  "Une nouvelle version de WorldSoft Transfer est disponible, avec des améliorations et des corrections de sécurité.": "Hay una nueva versión de WorldSoft Transfer, con mejoras y correcciones de seguridad.",
  "Version {0}": "Versión {0}",
- "Mettre à jour": "Actualizar"
+ "Mettre à jour": "Actualizar",
+ "ou": "o",
+ "Continuer avec Apple": "Continuar con Apple",
+ "Continuer avec Google": "Continuar con Google",
+ "Connexion impossible. Réessayez ou utilisez votre courriel.": "No se pudo iniciar sesión. Inténtalo de nuevo o usa tu correo.",
+ "Presque terminé": "Casi listo",
+ "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "Tu correo {0} está confirmado. Solo faltan tu país y tu teléfono."
 }

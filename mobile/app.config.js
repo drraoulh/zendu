@@ -17,6 +17,10 @@ module.exports = ({ config }) => {
   const buildProperties = { ios: { enableSceneSupport: true } };
   if (process.env.APK_ARM64_ONLY === "1") buildProperties.android = { buildArchs: ["arm64-v8a"] };
   plugins.push(["expo-build-properties", buildProperties]);
+  // Connexion avec Google : le plugin natif exige le schéma d'URL de l'identifiant iOS (« client ID » iOS de la console Google
+  // Cloud, à l'envers). Sans identifiant iOS fourni, il n'est pas ajouté et le bouton Google reste masqué.
+  const googleIosId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim().replace(/\.apps\.googleusercontent\.com$/, "");
+  if (googleIosId) plugins.push(["@react-native-google-signin/google-signin", { iosUrlScheme: `com.googleusercontent.apps.${googleIosId}` }]);
   return {
     ...config,
     plugins,
