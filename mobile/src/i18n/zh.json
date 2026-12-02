@@ -1119,5 +1119,8 @@
  "Continuer avec Google": "通过 Google 继续",
  "Connexion impossible. Réessayez ou utilisez votre courriel.": "登录失败。请重试或使用邮箱登录。",
  "Presque terminé": "即将完成",
- "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "您的邮箱 {0} 已确认。还需要您的国家和电话号码。"
+ "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "您的邮箱 {0} 已确认。还需要您的国家和电话号码。",
+ "Paiement sécurisé · reçu PDF envoyé à la livraison": "安全支付 · 送达时发送 PDF 收据",
+ "Reçu PDF envoyé par courriel à la livraison": "送达时通过邮件发送 PDF 收据",
+ "Un courriel avec votre reçu PDF sera envoyé à {0} quand l'argent sera livré.": "款项送达后，带有 PDF 收据的邮件将发送至 {0}。"
 }

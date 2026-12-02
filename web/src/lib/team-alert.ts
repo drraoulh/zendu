@@ -10,6 +10,9 @@ import { MANUAL_PAYIN_PROVIDER } from "@/lib/providers/manual-payin";
  * - notification push sur les appareils des comptes clients listés dans TEAM_PUSH_EMAILS (courriels des comptes de
  *   l'équipe dans l'appli) : seulement si l'appli est installée sur ce téléphone et que les notifications marchent.
  * Un échec n'empêche jamais le transfert d'avancer, et rien n'est envoyé si ces variables sont absentes.
+ *
+ * Une seule alerte par commande : « Paiement signalé » (le client dit avoir envoyé l'argent : c'est là qu'il y a quelque
+ * chose à faire). « Nouvelle commande » (pas encore payée, souvent abandonnée) ne part que si TEAM_ALERT_NEW_ORDER=1.
  */
 export type TeamAlertKind = "new_order" | "payment_declared";
 
@@ -23,6 +26,7 @@ function list(name: string): string[] {
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export async function alertTeam(transferId: string, kind: TeamAlertKind): Promise<void> {
+  if (kind === "new_order" && process.env.TEAM_ALERT_NEW_ORDER !== "1") return;
   try {
     const t = await prisma.transfer.findUnique({ where: { id: transferId }, include: { beneficiary: true } });
     if (!t) return;

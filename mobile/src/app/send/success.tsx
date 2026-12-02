@@ -134,7 +134,7 @@ export default function Success() {
         <SummaryRow label={tr("Délai estimé")} value={etaLabel(eta)} />
         {card ? <SummaryRow label={tr("Payé avec")} value={card} /> : null}
       </Card>
-      <Small style={{ textAlign: "center", marginTop: 12 }}>{tr("Un reçu a été envoyé à {0}.", t.senderEmail)}</Small>
+      <Small style={{ textAlign: "center", marginTop: 12 }}>{tr("Un courriel avec votre reçu PDF sera envoyé à {0} quand l'argent sera livré.", t.senderEmail)}</Small>
       {short ? <Button title={tr("Retour à l'accueil")} variant="ghost" style={{ marginTop: 8 }} onPress={() => router.dismissTo("/(tabs)")} /> : null}
     </Screen>
   );

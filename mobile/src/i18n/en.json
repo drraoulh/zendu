@@ -1119,5 +1119,8 @@
  "Continuer avec Google": "Continue with Google",
  "Connexion impossible. Réessayez ou utilisez votre courriel.": "Sign-in failed. Try again or use your email.",
  "Presque terminé": "Almost done",
- "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "Your email {0} is confirmed. We just need your country and phone number."
+ "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "Your email {0} is confirmed. We just need your country and phone number.",
+ "Paiement sécurisé · reçu PDF envoyé à la livraison": "Secure payment · PDF receipt sent on delivery",
+ "Reçu PDF envoyé par courriel à la livraison": "PDF receipt emailed on delivery",
+ "Un courriel avec votre reçu PDF sera envoyé à {0} quand l'argent sera livré.": "An email with your PDF receipt will be sent to {0} once the money is delivered."
 }

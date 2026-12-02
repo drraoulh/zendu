@@ -76,7 +76,7 @@ export default function Review() {
             onPress={next}
             disabled={!quote || !method}
           />
-          <Small style={{ textAlign: "center" }}>{tr("Paiement sécurisé · reçu envoyé par courriel")}</Small>
+          <Small style={{ textAlign: "center" }}>{tr("Paiement sécurisé · reçu PDF envoyé à la livraison")}</Small>
         </View>
       }
     >
@@ -161,7 +161,7 @@ export default function Review() {
         {[
           tr("Taux et frais bloqués dès la création du transfert"),
           tr("Remboursé en entier si le versement ne peut pas aboutir"),
-          tr("Reçu envoyé par courriel après le paiement"),
+          tr("Reçu PDF envoyé par courriel à la livraison"),
         ].map((line) => (
           <View key={line} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
             <Icon name="check" color={colors.brand} size={16} strokeWidth={2.4} />

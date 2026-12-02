@@ -1119,5 +1119,8 @@
  "Continuer avec Google": "Continuar con Google",
  "Connexion impossible. Réessayez ou utilisez votre courriel.": "No se pudo iniciar sesión. Inténtalo de nuevo o usa tu correo.",
  "Presque terminé": "Casi listo",
- "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "Tu correo {0} está confirmado. Solo faltan tu país y tu teléfono."
+ "Votre courriel {0} est confirmé. Il manque votre pays et votre téléphone.": "Tu correo {0} está confirmado. Solo faltan tu país y tu teléfono.",
+ "Paiement sécurisé · reçu PDF envoyé à la livraison": "Pago seguro · recibo PDF enviado al entregar",
+ "Reçu PDF envoyé par courriel à la livraison": "Recibo PDF enviado por correo al entregar",
+ "Un courriel avec votre reçu PDF sera envoyé à {0} quand l'argent sera livré.": "Se enviará un correo con tu recibo en PDF a {0} cuando se entregue el dinero."
 }
