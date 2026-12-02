@@ -1,6 +1,8 @@
 import * as Crypto from "expo-crypto";
+import * as Linking from "expo-linking";
+import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
-import type { SocialProvider } from "@/lib/api";
+import { API_URL, type SocialProvider } from "@/lib/api";
 
 /**
  * Connexion avec Apple (iPhone) et Google (iPhone et Android). Les modules natifs sont chargés à la demande :
@@ -21,6 +23,8 @@ export function googleAvailable(): boolean {
 }
 
 export async function appleAvailable(): Promise<boolean> {
+  // Android : « Se connecter avec Apple » passe par la page web d'Apple (voir signInWithAppleWeb).
+  if (Platform.OS === "android") return true;
   if (Platform.OS !== "ios") return false;
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -33,7 +37,49 @@ export async function appleAvailable(): Promise<boolean> {
 
 const hex = (bytes: Uint8Array) => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 
+/** Identifiant de service Apple (« Services ID ») utilisé par le flux web, créé sur developer.apple.com. */
+const APPLE_SERVICES_ID = process.env.EXPO_PUBLIC_APPLE_SERVICES_ID?.trim() || "com.pwfintech.worldsoft.signin";
+const APPLE_RETURN = "worldsofttransfer://auth/apple";
+
+/** Android : page de connexion d'Apple dans le navigateur ; Apple renvoie le jeton à notre serveur, qui rouvre l'appli. */
+async function signInWithAppleWeb(): Promise<SocialOutcome> {
+  try {
+    const raw = hex(await Crypto.getRandomBytesAsync(16));
+    const state = hex(await Crypto.getRandomBytesAsync(12));
+    const hashed = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, raw);
+    const query = new URLSearchParams({
+      client_id: APPLE_SERVICES_ID,
+      redirect_uri: `${API_URL}/api/auth/apple/callback`,
+      response_type: "id_token",
+      response_mode: "form_post",
+      scope: "name email",
+      state,
+      nonce: hashed,
+    });
+    const r = await WebBrowser.openAuthSessionAsync(`https://appleid.apple.com/auth/authorize?${query.toString()}`, APPLE_RETURN);
+    if (r.type !== "success") return { ok: false, cancelled: true };
+    const p = Linking.parse(r.url).queryParams ?? {};
+    const get = (k: string) => (typeof p[k] === "string" ? (p[k] as string) : undefined);
+    if (get("state") !== state) return { ok: false, cancelled: false, error: "state" };
+    const idToken = get("id_token");
+    if (!idToken) return { ok: false, cancelled: get("error") === "user_cancelled_authorize", error: get("error") };
+    let givenName: string | undefined;
+    let familyName: string | undefined;
+    try {
+      const u = JSON.parse(get("user") ?? "{}") as { name?: { firstName?: string; lastName?: string } };
+      givenName = u.name?.firstName || undefined;
+      familyName = u.name?.lastName || undefined;
+    } catch {
+      /* nom absent : on le demandera dans le formulaire */
+    }
+    return { ok: true, token: { provider: "apple", idToken, nonce: raw, givenName, familyName } };
+  } catch {
+    return { ok: false, cancelled: false, error: "web" };
+  }
+}
+
 export async function signInWithApple(): Promise<SocialOutcome> {
+  if (Platform.OS === "android") return signInWithAppleWeb();
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const A = require("expo-apple-authentication") as typeof import("expo-apple-authentication");
