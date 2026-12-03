@@ -130,3 +130,4 @@ jobs:
           name: WorldSoft-Transfer-AAB-v${{ inputs.version_code || '10' }}
           path: mobile/WorldSoft-Transfer-v${{ inputs.version_code || '10' }}.aab
           retention-days: 30
+# (rebuild avec Services ID Apple .web)
