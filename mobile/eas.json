@@ -18,7 +18,9 @@
         "EXPO_PUBLIC_SITE_URL": "https://worldsofttransfer.com",
         "EXPO_PUBLIC_COMPANY_EMAIL": "support@worldsofttransfer.com",
         "EXPO_PUBLIC_COMPANY_PHONE": "+1 416 830 3459",
-        "EXPO_PUBLIC_COMPANY_LEGAL_NAME": "Paul World Finances and Technologies Ltd."
+        "EXPO_PUBLIC_COMPANY_LEGAL_NAME": "Paul World Finances and Technologies Ltd.",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "285604881723-n9e8vcds7chfak1s1pfei04au7btrpon.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "285604881723-nfecpf8q3bas9othf4jto8ajc7udeqvn.apps.googleusercontent.com"
       }
     },
     "production": {
@@ -28,7 +30,9 @@
         "EXPO_PUBLIC_SITE_URL": "https://worldsofttransfer.com",
         "EXPO_PUBLIC_COMPANY_EMAIL": "support@worldsofttransfer.com",
         "EXPO_PUBLIC_COMPANY_PHONE": "+1 416 830 3459",
-        "EXPO_PUBLIC_COMPANY_LEGAL_NAME": "Paul World Finances and Technologies Ltd."
+        "EXPO_PUBLIC_COMPANY_LEGAL_NAME": "Paul World Finances and Technologies Ltd.",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "285604881723-n9e8vcds7chfak1s1pfei04au7btrpon.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "285604881723-nfecpf8q3bas9othf4jto8ajc7udeqvn.apps.googleusercontent.com"
       }
     }
   },
