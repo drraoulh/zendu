@@ -38,7 +38,7 @@ export async function appleAvailable(): Promise<boolean> {
 const hex = (bytes: Uint8Array) => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 
 /** Identifiant de service Apple (« Services ID ») utilisé par le flux web, créé sur developer.apple.com. */
-const APPLE_SERVICES_ID = process.env.EXPO_PUBLIC_APPLE_SERVICES_ID?.trim() || "com.pwfintech.worldsoft.signin";
+const APPLE_SERVICES_ID = process.env.EXPO_PUBLIC_APPLE_SERVICES_ID?.trim() || "com.pwfintech.worldsoft.web";
 const APPLE_RETURN = "worldsofttransfer://auth/apple";
 
 /** Android : page de connexion d'Apple dans le navigateur ; Apple renvoie le jeton à notre serveur, qui rouvre l'appli. */

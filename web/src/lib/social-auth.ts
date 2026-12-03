@@ -30,12 +30,12 @@ const list = (v: string | undefined) => (v ?? "").split(",").map((s) => s.trim()
  * (page web d'Apple), tous deux par défaut ; APPLE_CLIENT_IDS les remplace.
  */
 export const APPLE_APP_ID = "com.pwfintech.worldsoft";
-export const APPLE_SERVICES_ID = "com.pwfintech.worldsoft.signin";
+export const APPLE_SERVICES_ID = "com.pwfintech.worldsoft.web";
 
 export function allowedAudiences(provider: SocialProvider): string[] {
   if (provider === "google") return list(process.env.GOOGLE_CLIENT_IDS);
   const ids = list(process.env.APPLE_CLIENT_IDS);
-  return ids.length ? ids : [APPLE_APP_ID, APPLE_SERVICES_ID];
+  return ids.length ? ids : [APPLE_APP_ID, APPLE_SERVICES_ID, "com.pwfintech.worldsoft.signin"];
 }
 
 /** Fournisseurs utilisables (Google demande ses identifiants dans GOOGLE_CLIENT_IDS). */
